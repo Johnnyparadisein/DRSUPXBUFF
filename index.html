@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buff Labs X Dressup.ge - AI Fashion Revolution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 100vw;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 80px 40px 100px;
+            background: #000000;
+            position: relative;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .brand-partnership {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #b0b0b0;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight {
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: #666;
+        }
+
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+            max-width: 100%;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 100px 40px;
+            position: relative;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .section:nth-child(1) {
+            background: #000000;
+        }
+
+        .section:nth-child(2) {
+            background: #0a0a0a;
+        }
+
+        .section:nth-child(3) {
+            background: #000000;
+            border-bottom: none;
+        }
+
+        .section-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .section-text {
+            z-index: 2;
+            position: relative;
+        }
+
+        .section-number {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 40px;
+        }
+
+
+
+        /* Image Gallery */
+        .section-images {
+            position: relative;
+            z-index: 2;
+        }
+
+        .image-grid {
+            column-count: 2;
+            column-gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .image-grid {
+                column-count: 1;
+            }
+        }
+
+        .image-card {
+            background: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #333333;
+            transition: all 0.3s ease;
+            position: relative;
+            break-inside: avoid;
+            margin-bottom: 12px;
+            display: inline-block;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .image-card:hover {
+            transform: translateY(-3px);
+            border-color: #555555;
+            background: #252525;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Full Screen Image Viewer */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .image-modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10000;
+        }
+
+        .close-modal:hover {
+            color: #cccccc;
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .image-caption {
+            display: none;
+        }
+
+        /* Workflow Images */
+        .workflow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .workflow-image {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333333;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-image:hover {
+            border-color: #555555;
+            transform: translateY(-3px);
+            background: #252525;
+        }
+
+        .workflow-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 80px 40px;
+            background: #000000;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .footer-subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 48px;
+            background: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #ffffff;
+        }
+
+        .cta-button:hover {
+            background: #000000;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .section {
+                padding: 60px 20px;
+            }
+            
+            .header {
+                padding: 40px 20px 60px;
+            }
+            
+            .image-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .gallery-title {
+                text-align: center;
+                font-size: 1.5rem;
+            }
+            
+
+        }
+
+        /* Animation for scroll reveal */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Clean modern styling - no decorative elements */
+
+        /* Video Styling */
+        .video-container {
+            position: relative;
+            width: 60%;
+            max-width: 500px;
+            margin: 0 auto 40px auto;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #333333;
+            background: #1a1a1a;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .video-container {
+                width: 80%;
+            }
+        }
+
+        /* Enhanced Masonry Grid for Multiple Images */
+        .gallery-grid {
+            column-count: 6;
+            column-gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1600px) {
+            .gallery-grid {
+                column-count: 5;
+                column-gap: 14px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .gallery-grid {
+                column-count: 4;
+                column-gap: 16px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .gallery-grid {
+                column-count: 3;
+                column-gap: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-grid {
+                column-count: 2;
+                column-gap: 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .gallery-grid {
+                column-count: 1;
+            }
+        }
+
+        .gallery-section {
+            margin-bottom: 60px;
+        }
+
+        .gallery-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 30px;
+            text-align: left;
+            border-bottom: 2px solid #333333;
+            padding-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">Buff Labs X Dressup.ge</h1>
+            <p class="subtitle">Transforming the fashion industry with cutting-edge <span class="highlight">Digital Avatars</span>, <span class="highlight">AI Cloning</span>, and <span class="highlight">Virtual Try-On</span> technology</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Digital Avatar Section -->
+            <section class="section fade-in">
+                <div class="section-content">
+                    <div class="section-text">
+                        <div class="section-number">01 — Digital Avatar</div>
+                        <h2 class="section-title">Digital Avatar Creation</h2>
+                        <p class="section-description">
+                            Create stunning, lifelike digital avatars from simple photos. Our AI technology generates 
+                            high-quality digital models that capture every detail, enabling realistic fashion visualization 
+                            and personalized shopping experiences.
+                        </p>
+                    </div>
+                    <div class="section-images">
+                        <!-- Video Section -->
+                        <div class="video-container">
+                            <video autoplay muted loop>
+                                <source src="Assets/Digital Avatar/Model Posing Video.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        
+                        <!-- Main Model Creation Gallery -->
+                        <div class="gallery-section">
+                            <h3 class="gallery-title">Main Model Creation Process</h3>
+                            <div class="gallery-grid">
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/Main High Quality Image.jpeg" alt="Main Digital Avatar">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/body Image.png" alt="Body Reference">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/2 (1).jpg" alt="Creation Process 1">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/2 (1).png" alt="Creation Process 2">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/2 (2).png" alt="Creation Process 3">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/2 (3).png" alt="Creation Process 4">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/2 (4).png" alt="Creation Process 5">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/2 (5).png" alt="Creation Process 6">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/2 (6).png" alt="Creation Process 7">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/Main Model Creation/2 (7).png" alt="Creation Process 8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lifestyle Applications Gallery -->
+                        <div class="gallery-section">
+                            <h3 class="gallery-title">Lifestyle Applications</h3>
+                            <div class="gallery-grid">
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (1).png" alt="Lifestyle 1">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (2).png" alt="Lifestyle 2">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (3).png" alt="Lifestyle 3">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (4).png" alt="Lifestyle 4">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (5).png" alt="Lifestyle 5">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (6).png" alt="Lifestyle 6">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (7).png" alt="Lifestyle 7">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (8).png" alt="Lifestyle 8">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (9).png" alt="Lifestyle 9">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Avatar/LifeStyle/1 (10).png" alt="Lifestyle 10">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Digital Clone Section -->
+            <section class="section fade-in">
+                <div class="section-content">
+                    <div class="section-text">
+                        <div class="section-number">02 — Digital Clone</div>
+                        <h2 class="section-title">AI-Powered Digital Cloning</h2>
+                        <p class="section-description">
+                            Transform any person into a digital twin with unprecedented accuracy. Our advanced AI cloning 
+                            technology creates multiple variations and styles while maintaining the authentic likeness 
+                            and characteristics of the original person.
+                        </p>
+                    </div>
+                    <div class="section-images">
+                        <!-- Original Person Gallery -->
+                        <div class="gallery-section">
+                            <h3 class="gallery-title">Original Person Reference</h3>
+                            <div class="gallery-grid">
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Original Person/Original Person 1.png" alt="Original Person 1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Generated Clones Gallery -->
+                        <div class="gallery-section">
+                            <h3 class="gallery-title">AI Generated Digital Clones</h3>
+                            <div class="gallery-grid">
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (1).png" alt="Clone 1">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (2).png" alt="Clone 2">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (4).png" alt="Clone 4">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (6).png" alt="Clone 6">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (7).png" alt="Clone 7">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (8).png" alt="Clone 8">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (9).png" alt="Clone 9">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (10).png" alt="Clone 10">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (11).png" alt="Clone 11">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (12).png" alt="Clone 12">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (13).png" alt="Clone 13">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (14).png" alt="Clone 14">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (15).png" alt="Clone 15">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (16).png" alt="Clone 16">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (17).png" alt="Clone 17">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (18).png" alt="Clone 18">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (19).png" alt="Clone 19">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (20).png" alt="Clone 20">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (21).png" alt="Clone 21">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (22).png" alt="Clone 22">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (23).png" alt="Clone 23">
+                                </div>
+                                <div class="image-card">
+                                    <img src="Assets/Digital Clone/Cloned Imaged/3 (24).png" alt="Clone 24">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Try-On Technology Section -->
+            <section class="section fade-in">
+                <div class="section-content">
+                    <div class="section-text">
+                        <div class="section-number">03 — Virtual Try-On</div>
+                        <h2 class="section-title">Virtual Try-On Experience</h2>
+                        <p class="section-description">
+                            Revolutionary virtual try-on technology that allows customers to see how clothes look on their 
+                            digital avatars or clones. Reduce returns, increase confidence, and provide an immersive 
+                            shopping experience that bridges the gap between online and in-store shopping.
+                        </p>
+                    </div>
+                    <div class="section-images">
+                        <div class="workflow-container">
+                            <div class="workflow-image">
+                                <img src="Assets/Try-On On Digital Avatar/Workflow-Overview.png" alt="Try-On Workflow">
+                            </div>
+                            <div class="workflow-image">
+                                <img src="Assets/Try-On On Digital Avatar/Workflow-Overview-2.png" alt="Try-On Process">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <h3 class="footer-title">Ready to Transform Fashion?</h3>
+                <p class="footer-subtitle">Join the AI fashion revolution with Buff Labs and Dressup.ge</p>
+                <a href="#contact" class="cta-button">Get Started Today</a>
+            </div>
+        </footer>
+
+        <!-- Image Modal -->
+        <div id="imageModal" class="image-modal">
+            <span class="close-modal">&times;</span>
+            <img id="modalImage" class="modal-content" alt="Full size image">
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(section);
+            });
+
+            // Smooth scrolling for CTA button
+            document.querySelector('.cta-button').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Image Modal Functionality
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.querySelector('.close-modal');
+
+            // Add click event to all image cards
+            document.querySelectorAll('.image-card img').forEach(img => {
+                img.addEventListener('click', function() {
+                    modal.classList.add('active');
+                    modalImg.src = this.src;
+                    modalImg.alt = this.alt;
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                });
+            });
+
+            // Close modal when clicking the X
+            closeModal.addEventListener('click', function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            });
+
+            // Close modal when clicking outside the image
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto'; // Restore scrolling
+                }
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto'; // Restore scrolling
+                }
+            });
+
+            // Add hover effects for images
+            document.querySelectorAll('.image-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
